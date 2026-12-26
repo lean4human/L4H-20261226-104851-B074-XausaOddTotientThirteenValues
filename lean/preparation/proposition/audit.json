@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero length is definable as an empty fold but lies outside both conjectures.",
+      "clause": "indices",
+      "conclusion": "The index ranges over all natural numbers, and the stated hypothesis specifies the relevant positive indices. The corresponding proposition is checked at the stated index.",
+      "definitions": "The index ranges over all natural numbers, and the stated hypothesis specifies the relevant positive indices. The source and Lean use the same right-nested expression.",
+      "dependencies": "The frozen code uses natural number totient and the list fold. The index ranges over all natural numbers, and the stated hypothesis specifies the relevant positive indices.",
+      "hypotheses": "The index ranges over all natural numbers, and the stated hypothesis specifies the relevant positive indices. The fold is applied on natural-number arguments.",
+      "nonvacuity": "The zero length is definable as an empty fold but lies outside both conjectures. The independent finite scan checks this boundary.",
+      "quantifiers": "The index ranges over all natural numbers, and the stated hypothesis specifies the relevant positive indices.",
+      "scope_and_credit": "The clause comes from the fixed source or its indexed definition. The zero length is definable as an empty fold but lies outside both conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positive length one, the list contains only the odd summand one.",
+      "clause": "odd",
+      "conclusion": "Each fold index ranges from zero through one less than the input length and contributes twice the index plus one. The corresponding proposition is checked at the stated index.",
+      "definitions": "Each fold index ranges from zero through one less than the input length and contributes twice the index plus one. The source and Lean use the same right-nested expression.",
+      "dependencies": "The frozen code uses natural number totient and the list fold. Each fold index ranges from zero through one less than the input length and contributes twice the index plus one.",
+      "hypotheses": "Each fold index ranges from zero through one less than the input length and contributes twice the index plus one. The fold is applied on natural-number arguments.",
+      "nonvacuity": "At positive length one, the list contains only the odd summand one. The independent finite scan checks this boundary.",
+      "quantifiers": "Each fold index ranges from zero through one less than the input length and contributes twice the index plus one.",
+      "scope_and_credit": "The clause comes from the fixed source or its indexed definition. At positive length one, the list contains only the odd summand one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length two the inner argument is three and its totient is two, so the outer argument is three.",
+      "clause": "summand",
+      "conclusion": "At every layer the current odd summand is added to the already evaluated inner tail. The corresponding proposition is checked at the stated index.",
+      "definitions": "At every layer the current odd summand is added to the already evaluated inner tail. The source and Lean use the same right-nested expression.",
+      "dependencies": "The frozen code uses natural number totient and the list fold. At every layer the current odd summand is added to the already evaluated inner tail.",
+      "hypotheses": "At every layer the current odd summand is added to the already evaluated inner tail. The fold is applied on natural-number arguments.",
+      "nonvacuity": "For length two the inner argument is three and its totient is two, so the outer argument is three. The independent finite scan checks this boundary.",
+      "quantifiers": "At every layer the current odd summand is added to the already evaluated inner tail.",
+      "scope_and_credit": "The clause comes from the fixed source or its indexed definition. For length two the inner argument is three and its totient is two, so the outer argument is three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument is always positive inside the fold. At one the totient is one.",
+      "clause": "totient",
+      "conclusion": "The arithmetic function is the natural totient, specializing to the number of coprime residues. The corresponding proposition is checked at the stated index.",
+      "definitions": "The arithmetic function is the natural totient, specializing to the number of coprime residues. The source and Lean use the same right-nested expression.",
+      "dependencies": "The frozen code uses natural number totient and the list fold. The arithmetic function is the natural totient, specializing to the number of coprime residues.",
+      "hypotheses": "The arithmetic function is the natural totient, specializing to the number of coprime residues. The fold is applied on natural-number arguments.",
+      "nonvacuity": "The argument is always positive inside the fold. At one the totient is one. The independent finite scan checks this boundary.",
+      "quantifiers": "The arithmetic function is the natural totient, specializing to the number of coprime residues.",
+      "scope_and_credit": "The clause comes from the fixed source or its indexed definition. The argument is always positive inside the fold. At one the totient is one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length three the inner values are four, six and finally six, matching the printed list.",
+      "clause": "order",
+      "conclusion": "The fold proceeds right to left, beginning with zero and evaluating the largest odd summand first. The corresponding proposition is checked at the stated index.",
+      "definitions": "The fold proceeds right to left, beginning with zero and evaluating the largest odd summand first. The source and Lean use the same right-nested expression.",
+      "dependencies": "The frozen code uses natural number totient and the list fold. The fold proceeds right to left, beginning with zero and evaluating the largest odd summand first.",
+      "hypotheses": "The fold proceeds right to left, beginning with zero and evaluating the largest odd summand first. The fold is applied on natural-number arguments.",
+      "nonvacuity": "For length three the inner values are four, six and finally six, matching the printed list. The independent finite scan checks this boundary.",
+      "quantifiers": "The fold proceeds right to left, beginning with zero and evaluating the largest odd summand first.",
+      "scope_and_credit": "The clause comes from the fixed source or its indexed definition. For length three the inner values are four, six and finally six, matching the printed list.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first printed value is one and satisfies the listed membership condition.",
+      "clause": "offset",
+      "conclusion": "The first conjecture requires every input length at least one, in agreement with the source offset. The corresponding proposition is checked at the stated index.",
+      "definitions": "The first conjecture requires every input length at least one, in agreement with the source offset. The source and Lean use the same right-nested expression.",
+      "dependencies": "The frozen code uses natural number totient and the list fold. The first conjecture requires every input length at least one, in agreement with the source offset.",
+      "hypotheses": "The first conjecture requires every input length at least one, in agreement with the source offset. The fold is applied on natural-number arguments.",
+      "nonvacuity": "The first printed value is one and satisfies the listed membership condition. The independent finite scan checks this boundary.",
+      "quantifiers": "The first conjecture requires every input length at least one, in agreement with the source offset.",
+      "scope_and_credit": "The clause comes from the fixed source or its indexed definition. The first printed value is one and satisfies the listed membership condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The values one and 108 both occur in the checked prefix, and the full list differs from a simple interval bound.",
+      "clause": "range",
+      "conclusion": "The outcome must belong to the exact finite list of thirteen values, with no additional conclusions about their occurrence. The corresponding proposition is checked at the stated index.",
+      "definitions": "The outcome must belong to the exact finite list of thirteen values, with no additional conclusions about their occurrence. The source and Lean use the same right-nested expression.",
+      "dependencies": "The frozen code uses natural number totient and the list fold. The outcome must belong to the exact finite list of thirteen values, with no additional conclusions about their occurrence.",
+      "hypotheses": "The outcome must belong to the exact finite list of thirteen values, with no additional conclusions about their occurrence. The fold is applied on natural-number arguments.",
+      "nonvacuity": "The values one and 108 both occur in the checked prefix, and the full list differs from a simple interval bound. The independent finite scan checks this boundary.",
+      "quantifiers": "The outcome must belong to the exact finite list of thirteen values, with no additional conclusions about their occurrence.",
+      "scope_and_credit": "The clause comes from the fixed source or its indexed definition. The values one and 108 both occur in the checked prefix, and the full list differs from a simple interval bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5e335424a8e50a981baa9409aadd73765382abe6f99f13a24246ea8ac923b77f",
+  "repository": "lean4human/L4H-20261226-104851-B074-XausaOddTotientThirteenValues",
+  "reviewer_operation": "site-review-JM7zRWS9g_mnMGHVZKh05882Qd0LcX3DyutwMi2uDgw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original fixed record asks for list membership at every positive length with the listed thirteen values. The Lean definition uses the indexed odd right fold and the exact list. The cited forestry paper discusses boundedness for this odd sequence on PDF page eighteen. Its observation does not give the enumerated range. The prior Lean statement and reductions use the same recursion. They leave the unbounded interior-tail or synchronization requirements as hypotheses.",
+  "source_digest": "b7d5dcb29ae02670b20fc758d403d42afa9d7e98a2e0260a249bb226ef3809f7",
+  "target_id": "proposition"
+}
