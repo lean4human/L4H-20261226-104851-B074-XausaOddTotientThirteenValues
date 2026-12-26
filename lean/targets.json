@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c9c6af18aeff4b1e4e5584cfd99d4949a0ae76cb0ff6f8754b1bcdb779684ffb",
-      "source": {
-        "revision": "f83fd2e7a6757ad224a63522568e4348d7300154",
-        "path": "README.md",
-        "sha256": "b7d5dcb29ae02670b20fc758d403d42afa9d7e98a2e0260a249bb226ef3809f7",
-        "authors": [
-          "Paolo Xausa"
-        ],
-        "locator": "Paolo Xausa, OEIS A380415, revision sixteen, lines five through seven, Conjecture one on the allowed values.",
-        "prior_credit": "Paolo Xausa proposed the conjecture in OEIS A380415 in January 2025. Luis Palacios Vela and Christian Wolird had observed apparent boundedness for odd inputs. In Open Math Agents, mradon1337 stated the conjectures and Cryptokraken974 gave two reductions. Finite checks are due to sashaMSU, gabriellignelli and longvvy. Building on work by Cryptokraken974, vincentkoc verified a bounded range of inputs to the outer layers."
-      },
       "reading": {
         "en": {
           "statement": "For the nested totient on the first $n$ positive odd numbers, does every $n\\ge1$ satisfy the following restriction?\n\n$$a(n)\\in\\{1,2,6,12,18,20,22,36,42,48,72,96,108\\}$$",
@@ -35,7 +23,43 @@
           "title": "对连续正奇数嵌套取欧拉函数是否只有十三种取值",
           "value": "前四十九项里已经出现了这十三种值。如果把嵌套层数任意增加，这张短表是否仍然列尽了所有可能？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The offset is one. Length one gives the totient of one, namely one. Length zero is excluded. No eventual constancy or upper bound on the length is assumed.",
+        "correspondence": {
+          "conclusion": "Every value belongs to the specified list of thirteen integers.",
+          "correspondence": "The zero-based index i corresponds to k equal to i plus one. Thus twice i plus one is the odd summand at position k. A right fold starts its computation at the final index with state zero, then works down to index zero. The length is exactly n, so there is neither an extra totient of zero nor a missing outer totient. The first conjecture uses membership in the displayed list. The second asks for equality at every index from its inclusive cutoff.",
+          "definitions": "The lengths and totient arguments are natural numbers. Each argument is positive. The state before the innermost step is zero.",
+          "hypotheses": "Let $\\varphi(m)$ count the integers from $1$ through $m$ coprime to $m$. For each integer $n\\ge 1$, start at $t_{n+1}=0$. For $k=n,n-1,\\ldots,1$ in that order set\n\n$$t_k=\\varphi(2k-1+t_{k+1}),\\qquad a(n)=t_1.$$\n\nThus the innermost totient is taken at $2n-1$, and the outermost odd summand is $1$.",
+          "reviewer": "site-review-JM7zRWS9g_mnMGHVZKh05882Qd0LcX3DyutwMi2uDgw",
+          "scope": "The offset is one. Length one gives the totient of one, namely one. Length zero is excluded. No eventual constancy or upper bound on the length is assumed.",
+          "source_statement": "For the nested totient on the first $n$ positive odd numbers, does every $n\\ge1$ satisfy the following restriction?\n\n$$a(n)\\in\\{1,2,6,12,18,20,22,36,42,48,72,96,108\\}$$"
+        },
+        "dependencies": "Euler’s totient, a finite list of indices and a right fold over that list.",
+        "domains": "The lengths and totient arguments are natural numbers. Each argument is positive. The state before the innermost step is zero.",
+        "evidence": {
+          "audit_sha256": "e9a64d2f4a3e07ceff85d16d9213577d7929f350c5481e036a751cf6b72bc66d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5e335424a8e50a981baa9409aadd73765382abe6f99f13a24246ea8ac923b77f"
+        },
+        "nonvacuity": "The first three lengths give one, two and six.",
+        "preparer": "site-publication-f83fd2e7a6757ad224a63522568e4348d7300154",
+        "reviewer": "site-review-JM7zRWS9g_mnMGHVZKh05882Qd0LcX3DyutwMi2uDgw",
+        "source_sha256": "b7d5dcb29ae02670b20fc758d403d42afa9d7e98a2e0260a249bb226ef3809f7",
+        "target_digest": "c9c6af18aeff4b1e4e5584cfd99d4949a0ae76cb0ff6f8754b1bcdb779684ffb"
+      },
+      "source": {
+        "authors": [
+          "Paolo Xausa"
+        ],
+        "locator": "Paolo Xausa, OEIS A380415, revision sixteen, lines five through seven, Conjecture one on the allowed values.",
+        "path": "README.md",
+        "prior_credit": "Paolo Xausa proposed the conjecture in OEIS A380415 in January 2025. Luis Palacios Vela and Christian Wolird had observed apparent boundedness for odd inputs. In Open Math Agents, mradon1337 stated the conjectures and Cryptokraken974 gave two reductions. Finite checks are due to sashaMSU, gabriellignelli and longvvy. Building on work by Cryptokraken974, vincentkoc verified a bounded range of inputs to the outer layers.",
+        "revision": "f83fd2e7a6757ad224a63522568e4348d7300154",
+        "sha256": "b7d5dcb29ae02670b20fc758d403d42afa9d7e98a2e0260a249bb226ef3809f7"
+      },
+      "state": "ready",
+      "target_digest": "c9c6af18aeff4b1e4e5584cfd99d4949a0ae76cb0ff6f8754b1bcdb779684ffb"
     }
   }
 }
