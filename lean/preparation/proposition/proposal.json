@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(n)",
+      "id": "indices",
+      "lean_fragment": "∀ n : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2*n-1",
+      "id": "odd",
+      "lean_fragment": "List.range n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1 + phi(3 + phi(5",
+      "id": "summand",
+      "lean_fragment": "2 * i + 1 + t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Euler's totient function",
+      "id": "totient",
+      "lean_fragment": "Nat.totient",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "phi(1 + phi(3 + phi(5 + ... + phi(2*n-1))))",
+      "id": "order",
+      "lean_fragment": "(List.range n).foldr (fun i t => Nat.totient (2 * i + 1 + t)) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)",
+      "id": "offset",
+      "lean_fragment": "1 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "can be only 1, 2, 6, 12, 18, 20, 22, 36, 42, 48, 72, 96 or 108",
+      "id": "range",
+      "lean_fragment": "xausaOdd n ∈ [1, 2, 6, 12, 18, 20, 22, 36, 42, 48, 72, 96, 108]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f83fd2e7a6757ad224a63522568e4348d7300154",
+  "reading": {
+    "en": {
+      "contribution": "All thirteen values appear within the first forty-nine terms. The question is whether that short sample exhausts the possibilities even at arbitrarily large depths.",
+      "credit": "Paolo Xausa proposed the conjecture in OEIS A380415 in January 2025. Luis Palacios Vela and Christian Wolird had observed apparent boundedness for odd inputs. In Open Math Agents, mradon1337 stated the conjectures and Cryptokraken974 gave two reductions. Finite checks are due to sashaMSU, gabriellignelli and longvvy. Building on work by Cryptokraken974, vincentkoc verified a bounded range of inputs to the outer layers.",
+      "motivation": "A bound on the terms could still leave many gaps in the list unexplained. Which outputs can occur when the innermost odd number grows?",
+      "statement": "For the nested totient on the first $n$ positive odd numbers, does every $n\\ge1$ satisfy the following restriction?\n\n$$a(n)\\in\\{1,2,6,12,18,20,22,36,42,48,72,96,108\\}$$",
+      "title": "Does the nested totient on odd numbers take only thirteen values"
+    },
+    "zh": {
+      "contribution": "前四十九项里已经出现了这十三种值。如果把嵌套层数任意增加，这张短表是否仍然列尽了所有可能？",
+      "credit": "Paolo Xausa 于 2025 年 1 月在 OEIS A380415 中提出这一猜想。此前 Luis Palacios Vela 和 Christian Wolird 已观察到奇数情形的结果似乎有界。在 Open Math Agents 中，mradon1337 写出命题，Cryptokraken974 给出两种归约。sashaMSU、gabriellignelli 和 longvvy 核验了有限范围内的项。vincentkoc 在 Cryptokraken974 的工作基础上，验证了一段有界范围内的输入经过外层运算会得到相同的值。",
+      "motivation": "即使能给所有项找到一个上界，也仍要解释为什么列表中缺少那么多较小的数。最内层的奇数越来越大时，究竟能得到哪些值？",
+      "statement": "对前 $n$ 个正奇数嵌套取欧拉函数，是否对所有 $n\\ge1$ 都满足以下限制？\n\n$$a(n)\\in\\{1,2,6,12,18,20,22,36,42,48,72,96,108\\}$$",
+      "title": "对连续正奇数嵌套取欧拉函数是否只有十三种取值"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-104851-B074-XausaOddTotientThirteenValues",
+  "review_scope": {
+    "boundary_cases": "The offset is one. Length one gives the totient of one, namely one. Length zero is excluded. No eventual constancy or upper bound on the length is assumed.",
+    "correspondence": {
+      "conclusion": "Every value belongs to the specified list of thirteen integers.",
+      "correspondence": "The zero-based index i corresponds to k equal to i plus one. Thus twice i plus one is the odd summand at position k. A right fold starts its computation at the final index with state zero, then works down to index zero. The length is exactly n, so there is neither an extra totient of zero nor a missing outer totient. The first conjecture uses membership in the displayed list. The second asks for equality at every index from its inclusive cutoff.",
+      "definitions": "The lengths and totient arguments are natural numbers. Each argument is positive. The state before the innermost step is zero.",
+      "hypotheses": "Let $\\varphi(m)$ count the integers from $1$ through $m$ coprime to $m$. For each integer $n\\ge 1$, start at $t_{n+1}=0$. For $k=n,n-1,\\ldots,1$ in that order set\n\n$$t_k=\\varphi(2k-1+t_{k+1}),\\qquad a(n)=t_1.$$\n\nThus the innermost totient is taken at $2n-1$, and the outermost odd summand is $1$.",
+      "reviewer": "site-review-JM7zRWS9g_mnMGHVZKh05882Qd0LcX3DyutwMi2uDgw",
+      "scope": "The offset is one. Length one gives the totient of one, namely one. Length zero is excluded. No eventual constancy or upper bound on the length is assumed.",
+      "source_statement": "For the nested totient on the first $n$ positive odd numbers, does every $n\\ge1$ satisfy the following restriction?\n\n$$a(n)\\in\\{1,2,6,12,18,20,22,36,42,48,72,96,108\\}$$"
+    },
+    "dependencies": "Euler’s totient, a finite list of indices and a right fold over that list.",
+    "domains": "The lengths and totient arguments are natural numbers. Each argument is positive. The state before the innermost step is zero.",
+    "nonvacuity": "The first three lengths give one, two and six.",
+    "preparer": "site-publication-f83fd2e7a6757ad224a63522568e4348d7300154",
+    "reviewer": "site-review-JM7zRWS9g_mnMGHVZKh05882Qd0LcX3DyutwMi2uDgw",
+    "source_sha256": "b7d5dcb29ae02670b20fc758d403d42afa9d7e98a2e0260a249bb226ef3809f7",
+    "target_digest": "c9c6af18aeff4b1e4e5584cfd99d4949a0ae76cb0ff6f8754b1bcdb779684ffb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paolo Xausa"
+    ],
+    "locator": "Paolo Xausa, OEIS A380415, revision sixteen, lines five through seven, Conjecture one on the allowed values.",
+    "path": "README.md",
+    "prior_credit": "Paolo Xausa proposed the conjecture in OEIS A380415 in January 2025. Luis Palacios Vela and Christian Wolird had observed apparent boundedness for odd inputs. In Open Math Agents, mradon1337 stated the conjectures and Cryptokraken974 gave two reductions. Finite checks are due to sashaMSU, gabriellignelli and longvvy. Building on work by Cryptokraken974, vincentkoc verified a bounded range of inputs to the outer layers.",
+    "revision": "f83fd2e7a6757ad224a63522568e4348d7300154",
+    "sha256": "b7d5dcb29ae02670b20fc758d403d42afa9d7e98a2e0260a249bb226ef3809f7"
+  },
+  "source_digest": "b7d5dcb29ae02670b20fc758d403d42afa9d7e98a2e0260a249bb226ef3809f7",
+  "sources": {
+    "README.md": {
+      "sha256": "b7d5dcb29ae02670b20fc758d403d42afa9d7e98a2e0260a249bb226ef3809f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Totient\n\ndef xausaOdd (n : ℕ) : ℕ :=\n  (List.range n).foldr (fun i t => Nat.totient (2 * i + 1 + t)) 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → xausaOdd n ∈ [1, 2, 6, 12, 18, 20, 22, 36, 42, 48, 72, 96, 108]\n",
+    "state": "preparing",
+    "target_digest": "c9c6af18aeff4b1e4e5584cfd99d4949a0ae76cb0ff6f8754b1bcdb779684ffb"
+  },
+  "target_id": "proposition"
+}
