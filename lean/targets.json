@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-104851-B074-XausaOddTotientThirteenValues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c9c6af18aeff4b1e4e5584cfd99d4949a0ae76cb0ff6f8754b1bcdb779684ffb",
+      "source": {
+        "revision": "f83fd2e7a6757ad224a63522568e4348d7300154",
+        "path": "README.md",
+        "sha256": "b7d5dcb29ae02670b20fc758d403d42afa9d7e98a2e0260a249bb226ef3809f7",
+        "authors": [
+          "Paolo Xausa"
+        ],
+        "locator": "Paolo Xausa, OEIS A380415, revision sixteen, lines five through seven, Conjecture one on the allowed values.",
+        "prior_credit": "Paolo Xausa proposed the conjecture in OEIS A380415 in January 2025. Luis Palacios Vela and Christian Wolird had observed apparent boundedness for odd inputs. In Open Math Agents, mradon1337 stated the conjectures and Cryptokraken974 gave two reductions. Finite checks are due to sashaMSU, gabriellignelli and longvvy. Building on work by Cryptokraken974, vincentkoc verified a bounded range of inputs to the outer layers."
+      },
+      "reading": {
+        "en": {
+          "statement": "For the nested totient on the first $n$ positive odd numbers, does every $n\\ge1$ satisfy the following restriction?\n\n$$a(n)\\in\\{1,2,6,12,18,20,22,36,42,48,72,96,108\\}$$",
+          "title": "Does the nested totient on odd numbers take only thirteen values",
+          "value": "All thirteen values appear within the first forty-nine terms. The question is whether that short sample exhausts the possibilities even at arbitrarily large depths."
+        },
+        "zh": {
+          "statement": "对前 $n$ 个正奇数嵌套取欧拉函数，是否对所有 $n\\ge1$ 都满足以下限制？\n\n$$a(n)\\in\\{1,2,6,12,18,20,22,36,42,48,72,96,108\\}$$",
+          "title": "对连续正奇数嵌套取欧拉函数是否只有十三种取值",
+          "value": "前四十九项里已经出现了这十三种值。如果把嵌套层数任意增加，这张短表是否仍然列尽了所有可能？"
+        }
+      }
+    }
+  }
 }
